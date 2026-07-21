@@ -16,7 +16,9 @@ export function getStripe(): Stripe {
 export function subscriptionPeriodEnd(sub: Stripe.Subscription): Date {
   const legacy = (sub as unknown as { current_period_end?: number })
     .current_period_end;
-  const fromItem = sub.items?.data?.[0]?.current_period_end;
+  const fromItem = (
+    sub.items?.data?.[0] as unknown as { current_period_end?: number }
+  )?.current_period_end;
   const unix = legacy ?? fromItem;
   return unix ? new Date(unix * 1000) : new Date(Date.now() + 32 * 86400_000);
 }
